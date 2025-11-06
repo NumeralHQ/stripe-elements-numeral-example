@@ -6,6 +6,7 @@ This demo shows how to:
 - Collect shipping addresses with Stripe's Address Element
 - Calculate accurate sales tax with Numeral
 - Create and confirm payments with Stripe
+- Commit transactions in Numeral
 
 ## Quick Start
 
@@ -46,6 +47,7 @@ This implementation follows this path:
 5. **Server recomputes tax** - Backend recalculates with Numeral for security
 6. **Create PaymentIntent** - Backend creates Stripe PaymentIntent with total amount and Numeral calculation ID in metadata
 7. **Confirm payment** - Frontend confirms payment using Stripe Elements
+8. **Commit tax transaction** - On successful payment, frontend calls `/api/transaction` to record the sale in Numeral
 
 ## Testing
 
@@ -67,7 +69,8 @@ Use any future expiration, any CVC, any ZIP.
 │   ├── api/
 │   │   ├── tax/
 │   │   │   └── quote/route.ts           # Tax quote endpoint
-│   │   └── payment-intents/route.ts     # Payment creation endpoint
+│   │   ├── payment-intents/route.ts     # Payment creation endpoint
+│   │   └── transaction/route.ts         # Transaction commit endpoint
 │   ├── checkout/page.tsx                # Checkout page
 │   ├── success/page.tsx                 # Success page
 │   └── page.tsx                         # Home/product listing

@@ -71,9 +71,13 @@ export default function Home() {
               <span className="font-semibold text-blue-600 mr-2">5.</span>
               Confirm payment using Stripe&apos;s Card Element
             </p>
+            <p className="flex items-start">
+              <span className="font-semibold text-blue-600 mr-2">6.</span>
+              Store the transaction in Numeral for compliance reporting and tax filing
+            </p>
           </div>
           <p className="mt-6 text-sm text-gray-600">
-            Tax is always recomputed server-side before creating the PaymentIntent to ensure accuracy.
+            Tax is always recomputed server-side before creating the PaymentIntent to ensure accuracy. After payment succeeds, the transaction is committed to Numeral.
           </p>
         </div>
       </div>

@@ -177,7 +177,31 @@ export default function CheckoutForm({ product }: CheckoutFormProps) {
       }
 
       if (paymentIntent?.status === 'succeeded') {
-        router.push(`/success?payment_intent=${paymentIntent.id}`)
+        // Create transaction in Numeral
+        let transactionId = ''
+        try {
+          const transactionResponse = await fetch('/api/transaction', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              calculationId: taxData.calculationId,
+              paymentIntentId: paymentIntent.id,
+            }),
+          })
+          
+          if (transactionResponse.ok) {
+            const transactionData = await transactionResponse.json()
+            transactionId = transactionData.id
+          }
+        } catch (err) {
+          console.error('Transaction recording failed:', err)
+        }
+
+        const params = new URLSearchParams({
+          payment_intent: paymentIntent.id,
+          ...(transactionId && { transaction_id: transactionId })
+        })
+        router.push(`/success?${params.toString()}`)
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Payment failed')

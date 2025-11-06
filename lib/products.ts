@@ -3,28 +3,28 @@ import { Product, ProductTaxCode } from '@/types'
 // Product catalog with tax codes
 export const products: Product[] = [
   {
-    id: 'prod_tshirt',
-    name: 'Premium T-Shirt',
+    id: 'prod_monthly',
+    name: 'Monthly Plan',
     price: 29.99,
-    description: 'Comfortable cotton t-shirt with modern fit',
-    category: 'GENERAL_MERCHANDISE',
-    image: '👕'
+    description: 'Perfect for individuals and small teams getting started',
+    category: 'SAAS_GENERAL',
+    image: '🔄 '
+},
+{
+    id: 'prod_annual',
+    name: 'Annual Plan',
+    price: 299.99,
+    description: 'Best value - save 17% with annual billing',
+    category: 'SAAS_GENERAL',
+    image: '📅'
   },
   {
-    id: 'prod_mug',
-    name: 'Coffee Mug',
-    price: 14.99,
-    description: 'Ceramic mug perfect for your morning coffee',
-    category: 'GENERAL_MERCHANDISE',
-    image: '☕'
-  },
-  {
-    id: 'prod_laptop',
-    name: 'Laptop',
+    id: 'prod_enterprise',
+    name: 'Enterprise Plan',
     price: 999.99,
-    description: 'High-performance laptop for work and play',
-    category: 'GENERAL_MERCHANDISE',
-    image: '💻'
+    description: 'Advanced features and dedicated support for your organization',
+    category: 'SAAS_GENERAL',
+    image: '🏢'
   }
 ]
 
@@ -34,7 +34,7 @@ export function getProductById(id: string): Product | undefined {
 
 // Convert product category to product_tax_code
 // In the future, you may map different categories to specific tax codes here
-// For example: 'Clothing' -> 'GENERAL_MERCHANDISE', 'Software' -> 'SAAS_GENERAL'
+// For example: 'GENERAL_MERCHANDISE' for physical goods, 'SAAS_GENERAL' for software/subscriptions
 export function getProductTaxCode(category: ProductTaxCode): ProductTaxCode {
   return category
 }

@@ -6,6 +6,7 @@ import Link from 'next/link'
 export default function SuccessPage() {
   const searchParams = useSearchParams()
   const paymentIntentId = searchParams.get('payment_intent')
+  const transactionId = searchParams.get('transaction_id')
 
   return (
     <div className="min-h-screen py-12 px-4">
@@ -35,14 +36,25 @@ export default function SuccessPage() {
             </p>
           </div>
 
-          {paymentIntentId && (
-            <div className="mb-6 p-4 bg-gray-50 rounded-md">
-              <p className="text-sm text-gray-600 mb-1">Payment ID:</p>
-              <p className="font-mono text-sm text-gray-900 break-all">
-                {paymentIntentId}
-              </p>
-            </div>
-          )}
+          <div className="mb-6 space-y-3">
+            {paymentIntentId && (
+              <div className="p-4 bg-gray-50 rounded-md">
+                <p className="text-sm text-gray-600 mb-1">Stripe Payment ID:</p>
+                <p className="font-mono text-sm text-gray-900 break-all">
+                  {paymentIntentId}
+                </p>
+              </div>
+            )}
+            
+            {transactionId && (
+              <div className="p-4 bg-gray-50 rounded-md">
+                <p className="text-sm text-gray-600 mb-1">Numeral Transaction ID:</p>
+                <p className="font-mono text-sm text-gray-900 break-all">
+                  {transactionId}
+                </p>
+              </div>
+            )}
+          </div>
 
           <div className="space-y-4">
             <p className="text-gray-700">
@@ -80,7 +92,7 @@ export default function SuccessPage() {
             </li>
             <li className="flex items-start">
               <span className="text-blue-600 mr-2">•</span>
-              <span>You can now reconcile this payment with the tax calculation for compliance</span>
+              <span>The transaction was stored in Numeral for compliance reporting and tax filing</span>
             </li>
           </ul>
         </div>

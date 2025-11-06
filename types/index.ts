@@ -78,3 +78,14 @@ export interface TaxCalculationResponse {
   breakdown: NumeralCalculationResponse['line_items']
 }
 
+export interface TransactionResponse {
+  id: string
+  object: string
+  calculation_id: string
+  reference_order_id: string
+  filing_currency_code: string
+  customer_currency_code: string
+  transaction_processed_at: number
+  testmode: boolean
+}
+

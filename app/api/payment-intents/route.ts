@@ -76,25 +76,10 @@ export async function POST(request: NextRequest) {
     })
 
     if (!numeralResponse.ok) {
-      const errorText = await numeralResponse.text()
-      console.error('Numeral API error:', errorText)
+      const errorData = await numeralResponse.json()
+      let errorMessage = errorData.error.error_message || 'Tax calculation failed'
       
-      // Try to parse the error message from Numeral
-      let errorMessage = 'Tax calculation failed'
-      try {
-        const errorData = JSON.parse(errorText)
-        errorMessage = errorData.message || errorData.error || errorMessage
-      } catch {
-        // If we can't parse it, use the raw text if it's short
-        if (errorText.length < 200) {
-          errorMessage = errorText
-        }
-      }
-      
-      return NextResponse.json(
-        { error: errorMessage },
-        { status: numeralResponse.status }
-      )
+      return NextResponse.json({ error: errorMessage }, { status: numeralResponse.status })
     }
 
     const numeralData: NumeralCalculationResponse = await numeralResponse.json()
