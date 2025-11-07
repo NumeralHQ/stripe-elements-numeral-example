@@ -62,6 +62,10 @@ This implementation follows this path:
 
 Use any future expiration, any CVC, any ZIP.
 
+**View Finalized Transactions:**
+
+After completing a successful payment, you can view the finalized transactions in the Numeral dashboard at https://dashboard.numeralhq.com/developers/transactions
+
 ## Project Structure
 
 ```
